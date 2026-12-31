@@ -3,6 +3,7 @@
 An AI-powered personal budgeting application designed to help users create personalized budgets based on their income, expenses, financial goals, and individual spending priorities.
 
 **Project Type:** Cal Poly Pomona Senior Class Project
+
 **My Focus:** AI Agent Integration, Data Processing, and Application Development  
 **Repository:** [SaveSimple – Original Project](https://github.com/kennethphammm/SaveSimple)
 
