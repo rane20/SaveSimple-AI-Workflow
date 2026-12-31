@@ -1,137 +1,71 @@
-# SaveSimple – AI-Powered Budgeting Workflow
 
-An AI-powered personal budgeting application designed to help users create personalized budgets based on their income, expenses, financial goals, and individual spending priorities.
-
-**Project Type:** Cal Poly Pomona Senior Class Project
-
-**My Focus:** AI Agent Integration, Data Processing, and Application Development  
 **Repository:** [SaveSimple – Original Project](https://github.com/kennethphammm/SaveSimple)
 
 ---
+# SaveSimple — Personal Finance & Budgeting Application
 
-## 1. Project Overview
+**Technologies:** Flutter, Dart, Firebase Authentication, Cloud Firestore, SharedPreferences, FL Chart
 
-SaveSimple is a personal budgeting application that uses an AI-powered workflow to help users develop budgets tailored to their financial circumstances and spending preferences.
+## Overview
 
-Rather than generating generic budgeting recommendations, the application incorporates user-specific financial information and questionnaire responses to produce personalized spending allocations.
+SaveSimple is a personal finance and budgeting application developed as a university senior project. The application was designed to help users organize their finances, track expenses, prioritize spending categories, and work toward personal financial goals.
 
-My contribution focused on connecting user information stored in Firebase with the AI budgeting workflow and ensuring that questionnaire responses were correctly interpreted before being processed by the AI model.
+The project also included an AI chatbot concept intended to provide users with accessible financial guidance and budgeting recommendations.
 
-## 2. Technology Stack
+## Key Features
+
+### 1. User Authentication and Profiles
+- Created user registration and login functionality using Firebase Authentication.
+- Stored user profile information in Cloud Firestore.
+- Retrieved user-specific profile information for display within the application.
+
+### 2. Financial Questionnaire
+- Collected users' income and financial goals.
+- Captured savings goal amounts and target timeframes.
+- Collected spending-category priorities.
+- Structured questionnaire responses using Dart data models.
+- Stored and retrieved questionnaire responses through Cloud Firestore.
+
+### 3. Expense Tracking
+- Built expense-entry functionality to record expense names, categories, amounts, and dates.
+- Organized expenses into categories such as groceries, transportation, entertainment, shopping, and bills.
+- Implemented weekly, monthly, and yearly expense-tracking interfaces.
+- Used FL Chart to display spending patterns and summaries.
+
+### 4. Chatbot Interface and AI Project Concept
+- Developed a chatbot interface where users could enter financial questions.
+- The original project requirements envisioned an AI-powered assistant that could provide financial guidance, discuss savings goals, and help users explore budgeting options.
+- The chatbot interface supports local message entry and display.
+
+**Implementation note:** The available source code confirms the chatbot interface, but does not establish a completed connection to a generative AI model. AI-generated responses and backend chatbot functionality should therefore be considered planned or unverified rather than completed features.
+
+## Technical Contributions
+
+My documented development responsibilities focused on the application's backend data-management and user functionality, including:
+
+- Implementing Firebase Authentication functionality.
+- Creating user data models for profile information.
+- Developing questionnaire data models for financial information.
+- Implementing Firestore operations to store and retrieve user questionnaire responses.
+- Supporting the collection and organization of financial information for personalized budgeting features.
+
+## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Flutter | Mobile application development |
-| Dart | Application logic and functionality |
-| Firebase Authentication | User authentication |
-| Cloud Firestore | User profile and financial data storage |
-| OpenRouter | AI model API integration |
-| AI Agent | Personalized budget generation |
+| Flutter / Dart | Mobile application development |
+| Firebase Authentication | User registration and login |
+| Cloud Firestore | User profiles and questionnaire storage |
+| SharedPreferences | Local application settings |
+| FL Chart | Financial data visualization |
+| Intl | Date formatting and expense organization |
 
-*Note: Confirm the specific AI model name and version before publishing.*
+## Project Scope and Limitations
 
-## 3. AI Workflow Architecture
+SaveSimple was developed as a collaborative university senior class project. Its original requirements included AI-assisted financial guidance, but the available implementation does not verify a working LLM integration.
 
-The budgeting workflow connects multiple application components to transform user-provided information into personalized budget recommendations.
+The current chatbot implementation demonstrates the user interface rather than a complete conversational AI workflow. This distinction is important when evaluating the project's implemented functionality.
 
-**Workflow:**
+## Project Purpose
 
-1. **User Authentication:** Firebase Authentication identifies the current user.
-2. **Financial Data Retrieval:** The application retrieves the authenticated user's profile from Cloud Firestore.
-3. **Questionnaire Processing:** User responses about financial goals and the importance of different spending categories are collected and stored.
-4. **Data Mapping and Context Preparation:** Questionnaire responses are mapped to their corresponding spending categories and combined with the user's financial information.
-5. **AI Processing:** The AI agent receives the user's financial context and category preferences to generate personalized budget allocations.
-6. **Budget Output:** The application presents the recommended budget to the user.
-
-## 4. Data Retrieval and Integration
-
-An important part of the workflow was retrieving the correct user information before passing it into the budgeting process.
-
-The application used Firebase Authentication to identify the current user and Cloud Firestore to retrieve their corresponding financial profile.
-
-Example from the application:
-
-```dart
-Future<UserModel?> getCurrentUserModel() async {
-  final user = _auth.currentUser;
-  if (user == null) return null;
-
-  final doc = await _firestore
-      .collection('users')
-      .doc(user.uid)
-      .get();
-
-  if (!doc.exists) return null;
-
-  return UserModel.fromMap(doc.data()!, doc.id);
-}
-```
-
-This function retrieves the authenticated user's document and converts the stored information into a structured `UserModel` object.
-
-The retrieved information serves as part of the context used in the AI budgeting workflow.
-
-## 5. AI Agent: Personalized Budget Generation
-
-The AI agent uses multiple pieces of user-specific information to produce budget recommendations.
-
-**Inputs include:**
-- User income
-- Existing expenses
-- Financial goals
-- Questionnaire responses
-- Spending category preferences
-
-**Expected output:**
-- Personalized spending allocations
-- Recommended category budgets
-- Budget recommendations aligned with the user's financial priorities
-
-The purpose of the AI workflow is to produce recommendations that are both financially feasible and relevant to the individual user.
-
-## 6. Testing and Output Validation
-
-A major part of developing the AI workflow was ensuring that the information passed between the application, database, and AI model was accurate.
-
-I focused on several validation areas:
-
-**Questionnaire-to-Database Accuracy**
-- Tested whether questionnaire responses were correctly transferred and stored in Firestore.
-- Checked that answers were mapped to their corresponding spending categories.
-
-**AI Input Accuracy**
-- Verified that the AI model was interpreting the correct questionnaire answers for each spending category.
-- Checked that user preferences were accurately represented in the information supplied to the AI agent.
-
-**Financial Feasibility**
-- Tested generated budgets to ensure total allocations did not exceed the user's available income.
-- Evaluated whether recommended category allocations aligned with the user's stated priorities.
-
-These checks helped identify potential data-mapping issues before they could affect the resulting budget recommendations.
-
-## 7. Challenges and Lessons Learned
-
-One challenge was maintaining consistency across multiple stages of the workflow.
-
-Even when the AI model received information successfully, incorrectly mapped questionnaire responses could result in recommendations that did not reflect the user's actual preferences.
-
-This highlighted the importance of validating data before it reaches an AI model.
-
-Through testing the questionnaire, Firestore data, and AI input, I gained experience understanding how upstream data quality directly affects downstream AI outputs.
-
-## 8. Key Takeaways
-
-Through SaveSimple, I gained hands-on experience with:
-
-- Integrating AI capabilities into a mobile application.
-- Building multi-step workflows that connect user data, databases, and AI models.
-- Retrieving and structuring user information with Firebase and Firestore.
-- Connecting questionnaire responses to AI model inputs.
-- Testing AI outputs against financial constraints and user preferences.
-- Identifying and troubleshooting data-mapping issues.
-
-**The biggest takeaway:** Building a useful AI application requires more than connecting an API to a model. The quality of the output depends on the accuracy of the data, the design of the workflow, and the validation performed at each stage.
-
----
-
-*SaveSimple was developed collaboratively as a university senior project. This document describes my contributions to the AI budgeting workflow and associated data integration and validation processes.*
+SaveSimple explored how application development, structured financial information, and accessible user interfaces could support more organized personal budgeting and financial goal planning.
